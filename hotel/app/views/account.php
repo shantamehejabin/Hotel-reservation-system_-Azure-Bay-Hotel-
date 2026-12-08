@@ -1,0 +1,4 @@
+<h1>My bookings</h1><?php if(!$rows):?><p>You have no bookings yet. <a href="/">Find a room</a>.</p><?php else:?>
+<div class="scroll"><table><tr><th>Reference</th><th>Room</th><th>Dates</th><th>Total</th><th>Status</th><th></th></tr>
+<?php foreach($rows as $v):?><tr><td><?=e($v['booking_ref'])?></td><td><?=e($v['room_number'])?> <?=e($v['name'])?></td><td><?=e($v['check_in'])?> to <?=e($v['check_out'])?></td><td><?=CUR.number_format($v['total_amount'],2)?></td><td><span class="tag <?=e($v['status'])?>"><?=e($v['status'])?></span></td>
+<td><?php if(in_array($v['status'],['pending','confirmed'])):?><form method="post" action="/cancel"><?=field()?><input type="hidden" name="id" value="<?=$v['id']?>"><button class="ghost">Cancel</button></form><?php endif;?></td></tr><?php endforeach;?></table></div><?php endif;?>

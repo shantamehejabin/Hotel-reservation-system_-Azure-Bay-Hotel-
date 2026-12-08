@@ -1,0 +1,2 @@
+<h1>Create account</h1><?php foreach($e as $m):?><p class="err"><?=e($m)?></p><?php endforeach;?>
+<form method="post" class="form"><?=field()?><label>Full name<input name="name" value="<?=e($_POST['name']??'')?>" required></label><label>Email<input type="email" name="email" value="<?=e($_POST['email']??'')?>" required></label><label>Phone<input name="phone" value="<?=e($_POST['phone']??'')?>" required></label><label>Password<input type="password" name="password" required></label><button>Create account</button></form>
